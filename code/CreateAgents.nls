@@ -1,0 +1,14 @@
+to create-agents
+    create-turtles number-of-agents [
+    set shape "default"
+    set color blue
+    set size 1
+    setxy random-xcor random-ycor
+    
+    set playing? false
+    set score 0
+    set wins 0
+    set opponent nobody
+  ]
+  
+end

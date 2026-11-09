@@ -1,0 +1,9 @@
+to set-up-game [agent1 agent2]
+  ask agent1 [
+    set playing? true
+  ]
+  
+  ask agent2 [
+    set playing? true
+  ]
+end

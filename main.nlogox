@@ -1,51 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <model version="NetLogo 7.0.4" snapToGrid="true">
-  <code><![CDATA[
-globals [score]
+  <code><![CDATA[__includes [
+  "code/PlayGame.nls"
+  "code/Movement.nls"
+  "code/CreateAgents.nls"
+  "code/SetUpGame.nls"
+]
+
+globals [
+  number-of-agents
+  simulation-length
+  interaction-distance]
+
+
+turtles-own [
+  score
+  wins
+  playing?
+  opponent
+]
+
 
 to setup
   clear-all
-  set score 0
 
-  create-turtles 1 [
-    set shape "person"
-    set color blue
-    set size 2
-  ]
-
-  create-turtles 10 [
-    set shape "circle"
-    set color green
-    set size 1
-    setxy random-xcor random-ycor
-  ]
+  set number-of-agents 10
+  set simulation-length 1000
+  set interaction-distance 1
+  
+  create-agents
 
   reset-ticks
 end
 
+
 to play
-  ask turtle 0 [
-    if random 2 = 0
-      [ rt 90 ]
-    if random 2 = 1
-      [ lt 90 ]
-    fd 1
+  if ticks >= simulation-length [
+    stop
   ]
-
-  ask turtles with [who > 0] [
-    if distance turtle 0 < 1 [
-      set score score + 1
-      setxy random-xcor random-ycor
-    ]
-  ]
-
+  
+  move-agents
+  interact
+  
   tick
-end
-]]></code>
+  
+end]]></code>
   <widgets>
-    <view x="368" wrappingAllowedX="true" y="10" frameRate="30.0" minPycor="-16" height="434" showTickCounter="true" patchSize="13.0" fontSize="10" wrappingAllowedY="true" width="434" tickCounterLabel="ticks" maxPycor="16" updateMode="0" maxPxcor="16" minPxcor="-16"></view>
-    <button x="895" y="45" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="55" display="Setup">setup</button>
-    <button x="995" y="40" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="61" display="Play">play</button>
+    <view x="368" wrappingAllowedX="true" y="10" frameRate="30.0" minPycor="-16" height="434" showTickCounter="true" patchSize="13.0" fontSize="10" wrappingAllowedY="true" width="434" tickCounterLabel="ticks" maxPycor="16" updateMode="1" maxPxcor="16" minPxcor="-16"></view>
+    <monitor x="205" precision="17" y="160" height="60" fontSize="11" width="100" display="Score turtle 5">[score] of turtle 5</monitor>
+    <monitor x="195" precision="17" y="55" height="60" fontSize="11" width="100" display="score turtle 0">[score] of turtle 0</monitor>
+    <button x="840" y="45" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="55" display="Setup">setup</button>
+    <button x="835" y="120" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="61" display="Play">play</button>
   </widgets>
   <info>## WHAT IS IT?
 

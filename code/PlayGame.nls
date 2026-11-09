@@ -1,0 +1,5 @@
+to play-game [agent1 agent2]
+  
+  set-up-game agent1 agent2
+
+end
