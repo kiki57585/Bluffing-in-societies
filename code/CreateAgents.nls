@@ -10,5 +10,4 @@ to create-agents
     set wins 0
     set opponent nobody
   ]
-  
 end

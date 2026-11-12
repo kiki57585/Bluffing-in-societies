@@ -16,21 +16,31 @@ end
 
 to interact
 
-  ask turtles with [not playing?] [
+  let available-agents turtles with [not playing?]
+  let pairs []
 
-    let close-agent one-of other turtles with [
+  ask available-agents [
+    let close-agent one-of other available-agents with [
       not playing? and distance myself < interaction-distance
     ]
 
     if close-agent != nobody [
+      if not member? (list close-agent self) pairs [
+        set pairs lput (list self close-agent) pairs
+      ]
+    ]
+  ]
 
-      set playing? true
+  foreach pairs [ pair ->
+    let agent1 item 0 pair
+    let agent2 item 1 pair
 
-      ask close-agent [
+    if [not playing?] of agent1 and [not playing?] of agent2 [
+      ask (turtle-set agent1 agent2) [
         set playing? true
       ]
 
-      play-game self close-agent
+      play-game agent1 agent2
     ]
   ]
 

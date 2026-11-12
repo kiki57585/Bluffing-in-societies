@@ -1,5 +1,22 @@
 to play-game [agent1 agent2]
   
   set-up-game agent1 agent2
+  
+  create-matches 1 [
+    set first-agent agent1
+    set sec-agent agent2
+    
+    repeat 7 [
+      perudo agent1 agent2
+    ]
+  
+    ask (turtle-set agent1 agent2) [
+      set playing? false
+      rt 180
+      fd 1
+    ]
+    
+    die
+  ]
 
 end

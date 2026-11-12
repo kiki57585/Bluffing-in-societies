@@ -1,0 +1,20 @@
+to perudo [agent1 agent2]
+  throw-dice agent1 agent2
+  
+  ifelse random 2 = 0 [
+    ask agent1 [
+      set score score + 1
+    ]
+    ask agent2 [
+      set score score - 1
+    ]
+  ] [
+    ask agent2 [
+      set score score + 1
+    ]
+    ask agent1 [
+      set score score - 1
+    ]
+  ]
+    
+end

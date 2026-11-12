@@ -1,0 +1,11 @@
+to throw-dice [agent1 agent2]
+  ask agent1 [
+    set dice n-values 5 [1 + random 6]
+  ]
+  
+  ask agent2 [
+    set dice n-values 5 [1 + random 6]
+  ]
+  
+end
+  
