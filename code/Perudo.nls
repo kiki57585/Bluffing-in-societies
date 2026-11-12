@@ -1,6 +1,30 @@
 to perudo [agent1 agent2]
+    set current-bid-quantity 0
+    set current-bid-face 0
+    set called-perudo? false
+    set current-player agent1
+  
   throw-dice agent1 agent2
   
+  while [not called-perudo?] [
+    let action choose-action current-player
+    ;gives action = ["Bluffff"] or action = ["up we go", new quantity, new face]
+    
+    ; if action = bluf -> call bluff
+    ifelse item 0 action = "Blufffff" [
+      set called-perudo? true
+    ][
+      ;else
+      set current-bid-quantity item 1 action
+      set current-bid-face item 2 action
+      
+      switch-player agent1 agent2
+    ]
+  ]
+  
+  ;place first bid
+  ;while called-perudo? false: if current-player strategy = basic -> place-basic-bid if current-player strategy = bluffing -> place-bluffing bid.
+  ;in these 2. calculate if call bluff -> if not place new bid. When bid placed current-player changes.
   ifelse random 2 = 0 [
     ask agent1 [
       set score score + 1
@@ -17,4 +41,5 @@ to perudo [agent1 agent2]
     ]
   ]
     
+  set called-perudo? true
 end

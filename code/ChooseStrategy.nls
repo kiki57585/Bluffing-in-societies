@@ -1,0 +1,6 @@
+to-report choose-action [player]
+  if [strategy] of player = "basic" [
+    report basic-strategy player
+  ]
+  
+end

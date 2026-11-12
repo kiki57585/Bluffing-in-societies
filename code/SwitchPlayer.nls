@@ -1,0 +1,7 @@
+to switch-player [agent1 agent2]
+  ifelse current-player = agent1 [
+    set current-player agent2
+  ][
+    set current-player agent1
+  ]
+end

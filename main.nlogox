@@ -14,6 +14,7 @@ globals [
   simulation-length
   interaction-distance]
 
+breed [matches match]
 
 turtles-own [
   score
@@ -21,7 +22,18 @@ turtles-own [
   playing?
   opponent
   dice
+  strategy
 ]
+
+matches-own [
+  first-agent
+  sec-agent
+  
+  current-bid-quantity
+  current-bid-face
+  current-player
+]
+
 
 ; setup button
 to setup

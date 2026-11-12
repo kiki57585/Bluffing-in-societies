@@ -1,0 +1,5 @@
+to-report basic-strategy [player]
+  if current-bid-quantity = 0 [
+    report (list "raise" 1 1)
+  ]
+end
