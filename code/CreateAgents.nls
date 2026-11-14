@@ -9,5 +9,6 @@ to create-agents
     set score 0
     set wins 0
     set opponent nobody
+    set strategy "basic"
   ]
 end

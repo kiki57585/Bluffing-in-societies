@@ -22,24 +22,6 @@ to perudo [agent1 agent2]
     ]
   ]
   
-  ;place first bid
-  ;while called-perudo? false: if current-player strategy = basic -> place-basic-bid if current-player strategy = bluffing -> place-bluffing bid.
-  ;in these 2. calculate if call bluff -> if not place new bid. When bid placed current-player changes.
-  ifelse random 2 = 0 [
-    ask agent1 [
-      set score score + 1
-    ]
-    ask agent2 [
-      set score score - 1
-    ]
-  ] [
-    ask agent2 [
-      set score score + 1
-    ]
-    ask agent1 [
-      set score score - 1
-    ]
-  ]
-    
-  set called-perudo? true
+  resolve-round agent1 agent2
+
 end
