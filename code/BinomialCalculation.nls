@@ -1,0 +1,50 @@
+to-report binomial-calculation [agent bid-quantity bid-face n p]
+  ; n = amount of unknown dice
+  ; p = probability
+  ; equation in overleaf. 
+  
+  ; count dice that are still needed from the other player
+  
+  let amount-faces length filter [
+    die-values -> die-values = bid-face
+  ] [dice] of agent
+  
+  let needed-other-agent bid-quantity - amount-faces
+  
+  ; I already win
+  if needed-other-agent <= 0 [
+    report 1
+  ]
+  
+  ; Delusion from other agent
+  if needed-other-agent > n [
+    report 0
+  ]
+  
+  let total 0
+  let k needed-other-agent
+  
+  while [k <= n] [
+    let probability (weird-thing n k) * (p ^ k) * ((1 - p) ^ (n - k))
+    set total total + probability
+    set k k + 1
+  ]
+  
+  report total
+end
+
+
+to-report weird-thing [n k]
+  ; this is the (n k) part of the equation that needs to be solved (heet blijkbaar combinatie)
+  ; equation also in overleaf   --  n! / (k! * (n - k)!)
+  let result 1
+  let small-k min (list k (n - k))
+  let i 1
+  
+  while [i <= small-k] [
+    set result result * (n - small-k + i) / i
+    set i i + 1
+  ]
+  
+  report result
+end

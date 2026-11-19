@@ -1,5 +1,53 @@
-to-report basic-strategy [player]
+to-report basic-strategy [agent]
+  ; First bid is placed based on own dice
   if current-bid-quantity = 0 [
-    report (list "raise" 1 1)
+    let best-quantity 0
+    let best-face 0
+    
+    ; For each face, count the amount in the dice.
+    foreach (range 1 7) [current-face ->
+      let amount length filter [
+        die-value -> die-value = current-face
+      ] [dice] of agent
+      
+      ; If the amount is higher than quantity, replace
+      if amount > best-quantity or (amount = best-quantity and current-face > best-face) [
+        set best-quantity amount
+        set best-face current-face
+      ]
+    ]
+    report (list "raise" best-quantity best-face)
   ]
+  
+  ; Determines probability next bit and bluff.
+  let valid-bids determine-valid-bids
+  
+  ; calculate the probability
+  let probability-bluff-wins (1 - (binomial-calculation agent current-bid-quantity current-bid-face 5 (1 / 6)))
+  
+  ;Calcute best bet and its probability
+  let best-bid []
+  let best-probability 0
+  
+  ; Go over all valid bids and determine which one is best
+  foreach valid-bids [
+    candidate ->
+    let possible-bid-quantity item 0 candidate
+    let possible-bid-face item 1 candidate
+    
+    let probability-bid-wins (binomial-calculation agent possible-bid-quantity possible-bid-face 5 (1 / 6))
+    
+    if probability-bid-wins > best-probability [
+      set best-probability probability-bid-wins
+      set best-bid candidate
+    ]
+  ]
+  
+  ; Determine if it raises or calls bluff
+  ifelse probability-bluff-wins >= best-probability [
+    report (list "Blufffff")
+  ][
+    report (list "raise" (item 0 best-bid) (item 1 best-bid))
+  ]
+  
 end

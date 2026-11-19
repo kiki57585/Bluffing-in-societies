@@ -11,6 +11,8 @@
   "code/ChooseStrategy.nls"
   "code/BasicStrategy.nls"
   "code/ResolveRound.nls"
+  "code/BinomialCalculation.nls"
+  "code/DetermineValidBids.nls"
 ]
 
 globals [
@@ -21,8 +23,8 @@ globals [
 breed [matches match]
 
 turtles-own [
-  score
   wins
+  score
   playing?
   opponent
   dice
@@ -36,6 +38,7 @@ matches-own [
   current-bid-quantity
   current-bid-face
   current-player
+  current-round
   called-perudo?
 ]
 
@@ -46,7 +49,7 @@ to setup
 
   set number-of-agents 10
   set simulation-length 1000
-  set interaction-distance 1
+  set interaction-distance 2
   
   create-agents
 
@@ -67,10 +70,12 @@ to start-simulation
 end]]></code>
   <widgets>
     <view x="368" wrappingAllowedX="true" y="10" frameRate="30.0" minPycor="-16" height="434" showTickCounter="true" patchSize="13.0" fontSize="10" wrappingAllowedY="true" width="434" tickCounterLabel="ticks" maxPycor="16" updateMode="1" maxPxcor="16" minPxcor="-16"></view>
-    <monitor x="205" precision="17" y="160" height="60" fontSize="11" width="100" display="Score turtle 5">[score] of turtle 5</monitor>
-    <monitor x="195" precision="17" y="55" height="60" fontSize="11" width="100" display="score turtle 0">[score] of turtle 0</monitor>
     <button x="840" y="45" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="55" display="Setup">setup</button>
     <button x="835" y="120" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="121" display="Start simulation">start-simulation</button>
+    <monitor x="195" precision="17" y="55" height="60" fontSize="11" width="100" display="score turtle 0">[score] of turtle 0</monitor>
+    <monitor x="195" precision="17" y="240" height="60" fontSize="11" width="100" display="Wins turtle 1">[wins] of turtle 1</monitor>
+    <monitor x="190" precision="17" y="125" height="60" fontSize="11" width="100" display="Wins agent 0">[wins] of turtle 0</monitor>
+    <monitor x="210" precision="17" y="310" height="60" fontSize="11" width="100" display="Score agent 1">[score] of turtle 1</monitor>
   </widgets>
   <info>## WHAT IS IT?
 

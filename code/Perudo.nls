@@ -2,7 +2,6 @@ to perudo [agent1 agent2]
     set current-bid-quantity 0
     set current-bid-face 0
     set called-perudo? false
-    set current-player agent1
   
   throw-dice agent1 agent2
   

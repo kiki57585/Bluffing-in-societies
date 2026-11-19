@@ -5,15 +5,34 @@ to play-game [agent1 agent2]
   create-matches 1 [
     set first-agent agent1
     set sec-agent agent2
+    set current-round 0
     
     repeat 7 [
+      ifelse current-round mod 2 = 1 [
+        set current-player first-agent
+      ][
+        set current-player sec-agent
+      ]
+      
       perudo first-agent sec-agent
+      
+      set current-round current-round + 1
+    ]
+    
+    ifelse [wins] of agent1 > [wins] of agent2 [
+      ask (agent1) [
+        set score score + 1
+      ]
+    ][
+      ask (agent2) [
+        set score score + 1
+      ]
     ]
   
     ask (turtle-set agent1 agent2) [
       set playing? false
       rt 180
-      fd 1
+      fd 2
     ]
     
     die
