@@ -1,0 +1,23 @@
+to-report first-order [player]
+  possible-states get-possible-states
+  ; Set first bet using own dice and initial probabilities.
+  
+  ; Interpret opponent
+  ; Analyse opponents bid
+  ; Which means calculate the probability of each bid with the assumptions of the opponents dice
+  ; Adjust assumptions (Update beliefs) about opponent dice
+  
+  ; Calculate values
+  ; Calculate if we challenge using EVchallenge
+  ; Calculate EVbid. Calculate if the opponent will challenge our bid (find the max)
+  ; compare EVchallenge vs EVbestbid
+  
+  let best-bid (list 1 2)
+  let probability-bluff-wins 1
+  let best-probability 0.5
+  ifelse probability-bluff-wins >= best-probability [
+    report (list "Blufffff")
+  ][
+    report (list "raise" (item 0 best-bid) (item 1 best-bid))
+  ]
+end

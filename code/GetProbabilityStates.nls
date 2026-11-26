@@ -1,0 +1,14 @@
+to-report calculate-probability-states [possible-states]
+
+  let probabilities []
+
+  foreach possible-states [state ->
+    let multi multinomial-coefficient state
+    let probability multi * ((1.0 / 6) ^ 5)
+
+    set probabilities lput probability probabilities
+  ]
+
+  report probabilities
+
+end

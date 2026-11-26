@@ -1,0 +1,28 @@
+to-report get-possible-states [remaining-dice remaining-face]
+  
+  ; if only 1 type of face left we report that list.
+  if remaining-face = 1 [
+    report (list (list remaining-dice))
+  ]
+  
+  ; initialize states
+  let states []
+  
+  ; loop through all possible assigned numbers for dice. (they can have an amount of either 0, 1 etc.)
+  foreach (range (remaining-dice + 1)) [n ->
+    
+    ; do the actual recursive part. Loops over all n (amounts) and faces (len)
+    let leftover (get-possible-states (remaining-dice - n) (remaining-face - 1))
+    
+    ; For each face, get possible amount of remaining other faces.
+    foreach leftover [tail ->
+      ; sets new states by creating combos and squishing lists together.
+      set states lput (sentence (list n) tail) states
+    ]
+  ]
+  
+  report states
+  
+end
+  
+  

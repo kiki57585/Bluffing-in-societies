@@ -1,0 +1,16 @@
+to initialize-round [agent1 agent2]
+  ask (turtle-set agent1 agent2) [
+    if strategy = "first order" [
+      let possible-states get-possible-states 5 6
+      let probabilities-states calculate-probability-states possible-states
+      
+      let beliefs []
+      
+      (foreach possible-states probabilities-states [[state prob-state] ->
+        set beliefs lput (list state prob-state) beliefs
+      ])
+      
+      set believes-about-opponent beliefs
+    ]
+  ]
+end

@@ -5,14 +5,21 @@
   "code/Movement.nls"
   "code/CreateAgents.nls"
   "code/SetUpGame.nls"
+  "code/InitializeRound.nls"
   "code/DiceSetup.nls"
   "code/Perudo.nls"
   "code/SwitchPlayer.nls"
   "code/ChooseStrategy.nls"
+  
   "code/BasicStrategy.nls"
   "code/ResolveRound.nls"
   "code/BinomialCalculation.nls"
   "code/DetermineValidBids.nls"
+  
+  "code/FirstOrder.nls"
+  "code/GetPossibleStatesDice.nls"
+  "code/GetProbabilityStates.nls"
+  "code/MultinomialCoefficient.nls"
 ]
 
 globals [
@@ -29,6 +36,7 @@ turtles-own [
   opponent
   dice
   strategy
+  believes-about-opponent
 ]
 
 matches-own [
@@ -47,9 +55,9 @@ matches-own [
 to setup
   clear-all
 
-  set number-of-agents 10
+  set number-of-agents 1
   set simulation-length 1000
-  set interaction-distance 2
+  set interaction-distance 3
   
   create-agents
 

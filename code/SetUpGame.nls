@@ -4,5 +4,5 @@ to set-up-game [agent1 agent2]
     set playing? true
     set wins 0
   ]
-  ;reset previous variables
+
 end

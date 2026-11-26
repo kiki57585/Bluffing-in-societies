@@ -3,6 +3,7 @@ to perudo [agent1 agent2]
     set current-bid-face 0
     set called-perudo? false
   
+  initialize-round agent1 agent2
   throw-dice agent1 agent2
   
   while [not called-perudo?] [

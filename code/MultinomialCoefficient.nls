@@ -1,0 +1,11 @@
+to-report multinomial-coefficient [state]
+  let result 1
+  let remaining 5
+  
+  foreach state [n ->
+    set result result * binomial-coefficient remaining n
+    set remaining remaining - n
+  ]
+  
+  report result
+end
