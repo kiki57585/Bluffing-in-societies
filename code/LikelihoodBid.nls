@@ -1,0 +1,10 @@
+to-report calculate-bid-likeliness [previous-quantity current-quantity previous-face current-face epsilon n]
+  let predicted-bid (list 1 2) ; I need to do something with this, but its difficult and idk how.
+  let opponent-bid (list current-quantity current-face)
+  
+  ifelse predicted-bid = opponent-bid [
+    report (1 - epsilon)
+  ][
+    report (epsilon / n)
+  ]
+end

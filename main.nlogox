@@ -47,6 +47,9 @@ matches-own [
   current-bid-face
   current-player
   current-round
+  
+  previous-bid-quantity
+  previous-bid-face
   called-perudo?
 ]
 

@@ -1,0 +1,6 @@
+to update-believes [player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face n]
+  ask player[
+   ';find likelihood of this bid.
+    let likelihood calculate-bid-likeliness previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face epsilon n
+  ]
+end
