@@ -1,5 +1,5 @@
 to-report first-order [player]
-  possible-states get-possible-states
+  ; Set up initial probabilities in perudo
   ; Set first bet using own dice and initial probabilities.
   
   ; Interpret opponent

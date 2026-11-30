@@ -20,6 +20,8 @@
   "code/GetPossibleStatesDice.nls"
   "code/GetProbabilityStates.nls"
   "code/MultinomialCoefficient.nls"
+  "code/LikelihoodBid.nls"
+  "code/UpdateBelieve.nls"
 ]
 
 globals [
