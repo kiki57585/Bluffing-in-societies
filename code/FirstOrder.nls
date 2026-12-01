@@ -2,6 +2,13 @@ to-report first-order [player]
   ; Set up initial probabilities in perudo
   ; Set first bet using own dice and initial probabilities.
   
+  let best-bid (list 1 2)
+  
+  if current-bid-quantity != 0 [
+    update-believes player 0.1 previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face 5
+    report (list "raise" 5 6)
+  ]
+  
   ; Interpret opponent
   ; Analyse opponents bid
   ; Which means calculate the probability of each bid with the assumptions of the opponents dice
@@ -12,9 +19,12 @@ to-report first-order [player]
   ; Calculate EVbid. Calculate if the opponent will challenge our bid (find the max)
   ; compare EVchallenge vs EVbestbid
   
-  let best-bid (list 1 2)
-  let probability-bluff-wins 1
-  let best-probability 0.5
+  let probability-bluff-wins 0.5
+  let best-probability 1
+  
+  set previous-bid-quantity current-bid-quantity
+  set previous-bid-face current-bid-face
+  
   ifelse probability-bluff-wins >= best-probability [
     report (list "Blufffff")
   ][

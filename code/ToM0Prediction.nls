@@ -1,0 +1,38 @@
+to-report ToM0-prediction [hypothetical-dice previous-quantity previous-face]
+  ; Determines probability next bit and bluff.
+  show (word "Previous bid: " previous-quantity " " previous-face)
+
+  let valid-bids determine-valid-bids-ToM1 previous-quantity previous-face
+  show (word "Valid bids: " valid-bids)
+  
+  ; calculate the probability
+  let probability-bluff-wins (1 - (ToM0-binomial-calculation hypothetical-dice previous-quantity previous-face 5 (1 / 6)))
+  
+  ;Calcute best bet and its probability
+  let best-bid []
+  let best-probability 0
+  
+  ; Go over all valid bids and determine which one is best
+  foreach valid-bids [
+    candidate ->
+    let possible-bid-quantity item 0 candidate
+    let possible-bid-face item 1 candidate
+    
+    let probability-bid-wins (ToM0-binomial-calculation hypothetical-dice possible-bid-quantity possible-bid-face 5 (1 / 6))
+    
+    if probability-bid-wins > best-probability [
+      set best-probability probability-bid-wins
+      set best-bid candidate
+    ]
+  ]
+  show (word "Best bid: " best-bid)
+  show (word "Best probability: " best-probability)
+
+  
+  ; Determine if it raises or calls bluff
+  ifelse probability-bluff-wins >= best-probability [
+    report (list "Blufffff")
+  ][
+    report (list "raise" (item 0 best-bid) (item 1 best-bid))
+  ]
+end

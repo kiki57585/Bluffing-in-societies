@@ -8,9 +8,11 @@ to update-believes [player epsilon previous-quantity current-quantity previous-f
   foreach old-beliefs [belief ->
     let state item 0 belief
     let old-prob item 1 belief
+    
+    let hypothetical-dice state-to-dice state
 
     ; Calculate likelihood of observing the actual action
-    let likelihood calculate-bid-likeliness previous-quantity current-quantity previous-face current-face epsilon n
+    let likelihood calculate-bid-likeliness hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon n
     
     let weight likelihood * old-prob
 

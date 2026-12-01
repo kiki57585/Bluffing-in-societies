@@ -1,0 +1,34 @@
+to-report ToM0-binomial-calculation [hypothetical-dice bid-quantity bid-face n p]
+  ; n = amount of unknown dice
+  ; p = probability
+  ; equation in overleaf. 
+  
+  ; count dice that are still needed from the other player
+  
+  let amount-faces length filter [
+    die-values -> die-values = bid-face
+  ] hypothetical-dice
+  
+  let needed-other-agent bid-quantity - amount-faces
+  
+  ; I already win
+  if needed-other-agent <= 0 [
+    report 1
+  ]
+  
+  ; Delusion from other agent
+  if needed-other-agent > n [
+    report 0
+  ]
+  
+  let total 0
+  let k needed-other-agent
+  
+  while [k <= n] [
+    let probability (binomial-coefficient n k) * (p ^ k) * ((1 - p) ^ (n - k))
+    set total total + probability
+    set k k + 1
+  ]
+  
+  report total
+end

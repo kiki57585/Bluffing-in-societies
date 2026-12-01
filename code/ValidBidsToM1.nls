@@ -1,0 +1,22 @@
+to-report determine-valid-bids-ToM1 [previous-quantity previous-face]
+
+  let valid-bids []
+
+  ; Loop through all possible quantities
+  foreach (range previous-quantity 11) [
+    dice-quantity ->
+
+    ; Loop through all possible faces
+    foreach (range 1 7) [
+      dice-face ->
+
+      ; New bid must be higher in quantity or face
+      if (dice-quantity > previous-quantity) or (dice-quantity = previous-quantity and dice-face > previous-face) [
+        set valid-bids lput (list dice-quantity dice-face) valid-bids
+      ]
+    ]
+  ]
+
+  report valid-bids
+
+end

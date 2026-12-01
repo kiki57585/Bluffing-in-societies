@@ -1,0 +1,13 @@
+to-report state-to-dice [state]
+  let the-dice []
+  
+  foreach (range 0 6) [dice-face ->
+    let amount item dice-face state
+    
+    repeat amount [
+      set the-dice lput (dice-face + 1) the-dice
+    ]
+  ]
+  
+  report the-dice
+end
