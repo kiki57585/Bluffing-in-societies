@@ -22,6 +22,11 @@
   "code/MultinomialCoefficient.nls"
   "code/LikelihoodBid.nls"
   "code/UpdateBelieve.nls"
+  "code/StateToDice.nls"
+  "code/ToM0Binomial.nls"
+  "code/ToM0Prediction.nls"
+  "code/ValidBidsToM1.nls"
+  "code/EVChallenge.nls"
 ]
 
 globals [

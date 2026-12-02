@@ -1,13 +1,20 @@
 to perudo [agent1 agent2]
-    set current-bid-quantity 0
-    set current-bid-face 0
-    set called-perudo? false
+  set current-bid-quantity 0
+  set current-bid-face 0
+  set previous-bid-quantity 1
+  set previous-bid-face 0
+  set called-perudo? false
   
   initialize-round agent1 agent2
   throw-dice agent1 agent2
   
+  show (word "STARTED GAME")
+  
   while [not called-perudo?] [
     let action choose-action current-player
+    show (word "ROUND: " current-round
+  " PLAYER: " [who] of current-player
+  " ACTION: " action)
     ;gives action = ["Bluffff"] or action = ["up we go", new quantity, new face]
     
     ; if action = bluf -> call bluff
@@ -15,6 +22,8 @@ to perudo [agent1 agent2]
       set called-perudo? true
     ][
       ;else
+      set previous-bid-quantity current-bid-quantity
+      set previous-bid-face current-bid-face
       set current-bid-quantity item 1 action
       set current-bid-face item 2 action
       

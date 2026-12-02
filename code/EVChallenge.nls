@@ -1,0 +1,28 @@
+to-report get-EVchallenge [player current-quantity current-face]
+  let EV 0
+  
+  ; Count my dice
+  let my-count length filter [
+    die-values -> die-values = current-face
+  ] [dice] of player
+  
+  foreach believes-about-opponent [belief ->
+    let state item 0 belief
+    let probability item 1 belief
+    
+    ; Count opponent dice from state
+    let count-opponent item (current-face - 1) state
+    
+    let total (my-count + count-opponent)
+    
+    ; Calculate EV challenge
+    if total < current-quantity [
+      set EV EV + probability
+    ]
+    
+    if total >= current-quantity [
+      set EV EV - probability
+    ]
+  ]
+  report EV
+end

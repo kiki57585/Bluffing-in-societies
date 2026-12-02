@@ -8,6 +8,7 @@ to play-game [agent1 agent2]
     set current-round 0
     
     repeat 7 [
+      show (word "Starting match: " current-round)
       ifelse current-round mod 2 = 1 [
         set current-player first-agent
       ][

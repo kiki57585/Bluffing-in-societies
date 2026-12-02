@@ -11,7 +11,7 @@ to-report determine-valid-bids-ToM1 [previous-quantity previous-face]
       dice-face ->
 
       ; New bid must be higher in quantity or face
-      if (dice-quantity > previous-quantity) or (dice-quantity = previous-quantity and dice-face > previous-face) [
+      if (dice-quantity > 0) and ((dice-quantity > previous-quantity) or (dice-quantity = previous-quantity and dice-face > previous-face)) [
         set valid-bids lput (list dice-quantity dice-face) valid-bids
       ]
     ]
