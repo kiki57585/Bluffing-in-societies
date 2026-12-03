@@ -2,11 +2,11 @@ to-report first-order [player]
   ; Set up initial probabilities in perudo function
   let epsilon 0.1
   ; If not first bid, update believes.
-  if current-bid-quantity != 0 [
-    update-believes player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
-    report (list "raise" 5 6)
+  if current-bid-quantity = 0 [
+    report (list "raise" 1 1)
   ]
   
+  update-believes player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
   ;Determine valid bids that we can still make
   let valid-bids determine-valid-bids
   

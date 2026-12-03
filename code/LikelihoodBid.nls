@@ -2,9 +2,11 @@ to-report calculate-bid-likeliness [hypothetical-dice previous-quantity current-
   let predicted-bid ToM0-prediction hypothetical-dice previous-quantity previous-face
   let opponent-bid (list "raise" current-quantity current-face)
   
+  let n (length (determine-valid-bids-ToM1 previous-quantity previous-face) + 1)
+  
   ifelse predicted-bid = opponent-bid [
     report (1 - epsilon)
   ][
-    report (epsilon / (length determine-valid-bids-ToM1 current-quantity (current-face + 1)))
+    report (epsilon / n)
   ]
 end

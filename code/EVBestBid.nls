@@ -13,7 +13,7 @@ to-report get-best-EVbid [player valid-bids epsilon]
     ] [dice] of player
     
     ;Find EV
-    let EV get-EVbid bid-quantity bid-face my-count epsilon
+    let EV get-EVbid player bid-quantity bid-face my-count epsilon
     
     ; If EV is higher, set new EV
     if EV > best-EV [
