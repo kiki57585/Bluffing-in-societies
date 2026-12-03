@@ -8,13 +8,8 @@ to perudo [agent1 agent2]
   initialize-round agent1 agent2
   throw-dice agent1 agent2
   
-  show (word "STARTED GAME")
-  
   while [not called-perudo?] [
     let action choose-action current-player
-    show (word "ROUND: " current-round
-  " PLAYER: " [who] of current-player
-  " ACTION: " action)
     ;gives action = ["Bluffff"] or action = ["up we go", new quantity, new face]
     
     ; if action = bluf -> call bluff
