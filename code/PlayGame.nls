@@ -1,24 +1,31 @@
 to play-game [agent1 agent2]
+  ; Plays a 7 games of perudo
   
+  ; Setup the game (set wins to 0 and playing? to true)
   set-up-game agent1 agent2
   
+  ;Creates a match between the 2 players
   create-matches 1 [
     set first-agent agent1
     set sec-agent agent2
     set current-round 0
     
+    ; Performs 7 games
     repeat 7 [
+      ; Changing player changes depending on what round it is in, so same player doesnt keep starting
       ifelse current-round mod 2 = 1 [
         set current-player first-agent
       ][
         set current-player sec-agent
       ]
       
+      ; Play perudo
       perudo first-agent sec-agent
       
       set current-round current-round + 1
     ]
     
+    ; Increases score of the winning agent
     ifelse [wins] of agent1 > [wins] of agent2 [
       ask (agent1) [
         set score score + 1
@@ -29,12 +36,14 @@ to play-game [agent1 agent2]
       ]
     ]
   
+    ; set turtles back to playing and makes them walk away from eachother
     ask (turtle-set agent1 agent2) [
       set playing? false
       rt 180
       fd 2
     ]
     
+    ; the match dies
     die
   ]
 
