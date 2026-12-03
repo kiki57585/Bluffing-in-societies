@@ -1,4 +1,4 @@
-to update-believes [player epsilon previous-quantity current-quantity previous-face current-face n]
+to update-believes [player epsilon previous-quantity current-quantity previous-face current-face]
 
   let old-beliefs [believes-about-opponent] of player
   let weighted-beliefs []
@@ -12,7 +12,7 @@ to update-believes [player epsilon previous-quantity current-quantity previous-f
     let hypothetical-dice state-to-dice state
 
     ; Calculate likelihood of observing the actual action
-    let likelihood calculate-bid-likeliness hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon n
+    let likelihood calculate-bid-likeliness hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon
     
     let weight likelihood * old-prob
 

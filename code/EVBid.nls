@@ -1,0 +1,26 @@
+to-report get-EVbid [bid-quantity bid-face my-count epsilon]
+  let EV 0
+  
+  ; Loop over all beliefs
+  foreach believes-about-opponent [belief ->
+    let state item 0 belief
+    let probability item 1 belief
+    
+    ; Count opponent dice from state
+    let count-opponent item (bid-face - 1) state
+    
+    let total (my-count + count-opponent)
+    
+    let prob-challenge get-prob-challenge bid-quantity bid-face state epsilon
+    
+    ; Calculate EV challenge
+    if total < bid-quantity [
+      set EV EV + (probability * prob-challenge)
+    ]
+    
+    if total >= bid-quantity [
+      set EV EV - (probability * prob-challenge)
+    ]
+  ]
+  report EV
+end

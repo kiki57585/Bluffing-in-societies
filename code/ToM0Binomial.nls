@@ -10,9 +10,6 @@ to-report ToM0-binomial-calculation [hypothetical-dice bid-quantity bid-face n p
   ] hypothetical-dice
   
   let needed-other-agent bid-quantity - amount-faces
-  ; show (word "Bid: " bid-quantity " " bid-face)
-  ; show (word "Own matching dice: " amount-faces)
-  ; show (word "Needed from other player: " needed-other-agent)
   
   ; I already win
   if needed-other-agent <= 0 [

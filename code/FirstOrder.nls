@@ -1,19 +1,26 @@
 to-report first-order [player]
   ; Set up initial probabilities in perudo function
-  
+  let epsilon 0.1
   ; If not first bid, update believes.
   if current-bid-quantity != 0 [
-    update-believes player 0.1 previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face 5
+    update-believes player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
     report (list "raise" 5 6)
   ]
+  
+  ;Determine valid bids that we can still make
+  let valid-bids determine-valid-bids
   
   ; Calculate EVchallenge
   let EVchallenge get-EVchallenge player current-bid-quantity current-bid-face
   
-  ; Calculate EVbid. Calculate if the opponent will challenge our bid (find the max)
-  ; compare EVchallenge vs EVbestbid
+  ;Calculate EVbid, the best next bid and its EV
+  let EVbid get-best-EVbid player valid-bids epsilon
   
-  ifelse EVchallenge >= EVbid [
+  let best-bid item 0 EVbid
+  let best-EV item 1 EVbid
+  
+  ; If its better to challenge, challenge. Otherwise raises the bid.
+  ifelse EVchallenge >= best-EV [
     report (list "Blufffff")
   ][
     report (list "raise" (item 0 best-bid) (item 1 best-bid))

@@ -1,0 +1,13 @@
+to-report get-prob-challenge [bid-quantity bid-face state epsilon]
+  
+  ; Get the prediction
+  let prediction ToM0-prediction state bid-quantity bid-face
+  
+  ; check if opponent calls bluff, then report correct probability
+  ifelse item 0 prediction = "Blufffff" [
+    report (1 - epsilon)
+  ][
+    report (epsilon / (length determine-valid-bids-ToM1 bid-quantity (bid-face + 1)))
+  ]
+
+end

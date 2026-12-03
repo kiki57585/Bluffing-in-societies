@@ -6,7 +6,7 @@ to-report get-EVchallenge [player current-quantity current-face]
     die-values -> die-values = current-face
   ] [dice] of player
   
-  foreach believes-about-opponent [belief ->
+  foreach [believes-about-opponent] of player [belief ->
     let state item 0 belief
     let probability item 1 belief
     

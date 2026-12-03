@@ -27,6 +27,9 @@
   "code/ToM0Prediction.nls"
   "code/ValidBidsToM1.nls"
   "code/EVChallenge.nls"
+  "code/EVBid.nls"
+  "code/EVBestBid.nls"
+  "code/ToM0GetProbChallenge.nls"
 ]
 
 globals [
