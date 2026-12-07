@@ -1,6 +1,10 @@
 to update-believes [player epsilon previous-quantity current-quantity previous-face current-face]
-
-  let old-beliefs [believes-about-opponent] of player
+  let old-beliefs []
+  ifelse [strategy] of player = "first order" [ 
+    set old-beliefs [believes-about-opponent] of player
+  ][
+    set old-beliefs [opponent-beliefs] of player
+  ]
   let weighted-beliefs []
   let beta 0
 
