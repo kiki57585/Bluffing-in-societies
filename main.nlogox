@@ -33,8 +33,11 @@
   "code/ToM0GetProbChallenge.nls"
   
   "code/SecondOrder.nls"
-  "code/ToM2UpdateBeliefs.nls"
   "code/ToM2EVBid.nls"
+  "code/ToM1Prediction.nls"
+  "code/ToM1PredictEVChallenge.nls"
+  "code/ToM1GetBestBid.nls"
+  "code/ToM1EVBid.nls"
 ]
 
 globals [

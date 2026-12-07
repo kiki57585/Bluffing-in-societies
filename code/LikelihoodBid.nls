@@ -1,5 +1,12 @@
-to-report calculate-bid-likeliness [hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon]
-  let predicted-bid ToM0-prediction hypothetical-dice previous-quantity previous-face
+to-report calculate-bid-likeliness [player hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon]
+  let predicted-bid 0
+  let opponents-beliefs [opponent-beliefs] of player
+  ifelse [strategy] of player = "first order" [
+    set predicted-bid ToM0-prediction hypothetical-dice previous-quantity previous-face
+  ][
+    set predicted-bid ToM1-prediction hypothetical-dice opponents-beliefs previous-quantity previous-face
+  ]
+  
   let opponent-bid (list "raise" current-quantity current-face)
   
   let n (length (determine-valid-bids-ToM1 previous-quantity previous-face) + 1)

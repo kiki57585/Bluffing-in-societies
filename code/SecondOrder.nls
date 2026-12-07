@@ -3,11 +3,11 @@ to-report second-order [player]
 
   let epsilon 0.1
   ; If not first bid, update believes.
-  if current-bid-quantity = 0 [       ; ask
+  if current-bid-quantity = 0 [       ; ask Harmen
     report (list "raise" 1 1)
   ]
   
-  ToM2-update-believes player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
+  update-believes player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
   ;Determine valid bids that we can still make
   let valid-bids determine-valid-bids
   

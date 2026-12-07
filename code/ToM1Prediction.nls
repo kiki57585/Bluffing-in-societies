@@ -1,0 +1,20 @@
+to-report ToM1-prediction [hypothetical-dice opponents-beliefs previous-quantity previous-face]
+  let epsilon 0.1
+  let valid-bids determine-valid-bids-ToM1 previous-quantity previous-face
+  
+  ; Calculate EVchallenge
+  let EVchallenge ToM1-predict-EVchallenge hypothetical-dice opponents-beliefs previous-quantity previous-face
+  
+  ;Calculate EVbid, the best next bid and its EV
+  let EVbid ToM1-get-best-EVbid hypothetical-dice opponents-beliefs valid-bids epsilon
+  
+  let best-bid item 0 EVbid
+  let best-EV item 1 EVbid
+  
+  ; If its better to challenge, challenge. Otherwise raises the bid.
+  ifelse EVchallenge >= best-EV [
+    report (list "Blufffff")
+  ][
+    report (list "raise" (item 0 best-bid) (item 1 best-bid))
+  ]
+end

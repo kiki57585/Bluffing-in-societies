@@ -1,0 +1,28 @@
+to-report ToM1-predict-EVChallenge [hypothetical-dice opponents-beliefs previous-quantity previous-face]
+  let EV 0
+  
+  ; Count my dice
+  let opponent-count length filter [
+    die-values -> die-values = previous-face
+  ] hypothetical-dice
+  
+  foreach opponents-beliefs [belief ->
+    let state item 0 belief
+    let probability item 1 belief
+    
+    ; Count opponent dice from state
+    let my-count-according-opponent item (previous-face - 1) state
+    
+    let total (opponent-count + my-count-according-opponent)
+    
+    ; Calculate EV challenge
+    if total < previous-quantity [
+      set EV EV + probability
+    ]
+    
+    if total >= previous-quantity [
+      set EV EV - probability
+    ]
+  ]
+  report EV
+end

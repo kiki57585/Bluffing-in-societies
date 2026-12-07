@@ -1,0 +1,23 @@
+to-report ToM1-get-best-EVbid [hypothetical-dice opponents-beliefs valid-bids epsilon]
+  let best-EV -2
+  let best-bid []
+  let EV 0
+  
+  ; Loop through all valid bids to get the EV and find the best one
+  foreach valid-bids [bid ->
+    let bid-quantity item 0 bid
+    let bid-face item 1 bid
+    
+    ;Find EV
+    set EV ToM1-get-EVbid hypothetical-dice opponents-beliefs bid-quantity bid-face epsilon
+    
+    ; If EV is higher, set new EV
+    if EV > best-EV [
+      set best-EV EV
+      set best-bid bid
+    ]
+  ]
+  
+  report (list best-bid best-EV)
+  
+end

@@ -12,7 +12,7 @@ to update-believes [player epsilon previous-quantity current-quantity previous-f
     let hypothetical-dice state-to-dice state
 
     ; Calculate likelihood of observing the actual action
-    let likelihood calculate-bid-likeliness hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon
+    let likelihood calculate-bid-likeliness player hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon
     
     let weight likelihood * old-prob
 
