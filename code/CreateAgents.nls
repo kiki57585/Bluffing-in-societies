@@ -24,4 +24,17 @@ to create-agents
     set opponent nobody
     set strategy "first order"
   ]
+  
+  create-turtles number-of-agents [
+    set shape "default"
+    set color green
+    set size 1
+    setxy random-xcor random-ycor
+    
+    set playing? false
+    set score 0
+    set wins 0
+    set opponent nobody
+    set strategy "sec order"
+  ]
 end

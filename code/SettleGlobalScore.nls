@@ -1,0 +1,17 @@
+to settle-global-score [agent1 agent2]
+  if [strategy] of agent1 = "basic" and [strategy] of agent2 = "first order" and [wins] of agent1 > [wins] of agent2 [
+    set wins-ToM0-against-ToM1 wins-ToM0-against-ToM1 + 1
+  ]
+  
+  if [strategy] of agent1 = "first order" and [strategy] of agent2 = "basic" and [wins] of agent1 > [wins] of agent2 [
+    set wins-ToM1-against-ToM0 wins-ToM1-against-ToM0 + 1
+  ]
+  
+  if [strategy] of agent1 = "basic" and [wins] of agent1 > [wins] of agent2 [
+    set wins-ToM0 wins-ToM0 + 1
+  ]
+  
+  if [strategy] of agent1 = "first order" and [wins] of agent1 > [wins] of agent2 [
+    set wins-ToM1 wins-ToM1 + 1
+  ]
+end

@@ -13,5 +13,18 @@ to initialize-round [agent1 agent2]
       
       set believes-about-opponent beliefs
     ]
+    
+    if strategy = "sec order" [
+      let possible-states get-possible-states 5 6
+      let probabilities-states calculate-probability-states possible-states
+      
+      let beliefs []
+      
+      (foreach possible-states probabilities-states [[state prob-state] ->
+        set beliefs lput (list state prob-state) beliefs
+      ])
+      
+      set opponent-beliefs beliefs
+    ]
   ]
 end

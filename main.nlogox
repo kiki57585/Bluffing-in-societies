@@ -10,6 +10,7 @@
   "code/Perudo.nls"
   "code/SwitchPlayer.nls"
   "code/ChooseStrategy.nls"
+  "code/SettleGlobalScore.nls"
   
   "code/BasicStrategy.nls"
   "code/ResolveRound.nls"
@@ -30,12 +31,21 @@
   "code/EVBid.nls"
   "code/EVBestBid.nls"
   "code/ToM0GetProbChallenge.nls"
+  
+  "code/SecondOrder.nls"
+  "code/ToM2UpdateBeliefs.nls"
+  "code/ToM2EVBid.nls"
 ]
 
 globals [
   number-of-agents
   simulation-length
-  interaction-distance]
+  interaction-distance
+  wins-ToM0
+  wins-ToM1
+  wins-ToM0-against-ToM1
+  wins-ToM1-against-ToM0
+]
 
 breed [matches match]
 
@@ -47,6 +57,7 @@ turtles-own [
   dice
   strategy
   believes-about-opponent
+  opponent-beliefs
 ]
 
 matches-own [
@@ -68,9 +79,13 @@ matches-own [
 to setup
   clear-all
 
-  set number-of-agents 1
+  set wins-ToM0 0
+  set wins-ToM1 0
+  set wins-ToM0-against-ToM1 0
+  set wins-ToM1-against-ToM0 0
+  set number-of-agents 5
   set simulation-length 1000
-  set interaction-distance 3
+  set interaction-distance 1
   
   create-agents
 
@@ -97,6 +112,10 @@ end]]></code>
     <monitor x="195" precision="17" y="240" height="60" fontSize="11" width="100" display="Wins turtle 1">[wins] of turtle 1</monitor>
     <monitor x="190" precision="17" y="125" height="60" fontSize="11" width="100" display="Wins agent 0">[wins] of turtle 0</monitor>
     <monitor x="210" precision="17" y="310" height="60" fontSize="11" width="100" display="Score agent 1">[score] of turtle 1</monitor>
+    <monitor x="1070" precision="17" y="190" height="60" fontSize="11" width="100" display="Wins ToM0">wins-ToM0</monitor>
+    <monitor x="1095" precision="17" y="275" height="60" fontSize="11" width="100" display="Wins ToM1">wins-ToM1</monitor>
+    <monitor x="1155" precision="17" y="60" height="60" fontSize="11" width="100" display="Wins of ToM0 against ToM1">wins-ToM0-against-ToM1</monitor>
+    <monitor x="1200" precision="17" y="135" height="60" fontSize="11" width="100" display="Wins ToM1 against ToM0">wins-ToM1-against-ToM0</monitor>
   </widgets>
   <info>## WHAT IS IT?
 

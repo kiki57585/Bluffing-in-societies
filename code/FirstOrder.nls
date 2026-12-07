@@ -2,7 +2,7 @@ to-report first-order [player]
   ; Set up initial probabilities in perudo function
   let epsilon 0.1
   ; If not first bid, update believes.
-  if current-bid-quantity = 0 [
+  if current-bid-quantity = 0 [       ; ask
     report (list "raise" 1 1)
   ]
   

@@ -1,6 +1,7 @@
 to-report get-best-EVbid [player valid-bids epsilon]
   let best-EV -2
   let best-bid []
+  let EV 0
   
   ; Loop through all valid bids to get the EV and find the best one
   foreach valid-bids [bid ->
@@ -13,7 +14,11 @@ to-report get-best-EVbid [player valid-bids epsilon]
     ] [dice] of player
     
     ;Find EV
-    let EV get-EVbid player bid-quantity bid-face my-count epsilon
+    ifelse [strategy] of player = "first order" [
+      set EV get-EVbid player bid-quantity bid-face my-count epsilon
+    ][
+      set EV ToM2-get-EVbid player bid-quantity bid-face my-count epsilon
+    ]
     
     ; If EV is higher, set new EV
     if EV > best-EV [
