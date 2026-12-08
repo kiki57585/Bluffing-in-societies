@@ -20,6 +20,8 @@ to play-game [agent1 agent2]
       ]
       
       ; Play perudo
+      show (word "current player" current-player)
+      show (word "start round")
       perudo first-agent sec-agent
       
       set current-round current-round + 1

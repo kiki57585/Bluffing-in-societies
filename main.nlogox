@@ -86,7 +86,7 @@ to setup
   set wins-ToM1 0
   set wins-ToM0-against-ToM1 0
   set wins-ToM1-against-ToM0 0
-  set number-of-agents 5
+  set number-of-agents 1
   set simulation-length 1000
   set interaction-distance 1
   
