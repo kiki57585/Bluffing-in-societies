@@ -1,4 +1,4 @@
-to update-believes [player epsilon previous-quantity current-quantity previous-face current-face]
+to update-believes-about-opponent [player epsilon previous-quantity current-quantity previous-face current-face]
   let old-beliefs []
   ifelse [strategy] of player = "first order" [ 
     set old-beliefs [believes-about-opponent] of player
@@ -16,7 +16,7 @@ to update-believes [player epsilon previous-quantity current-quantity previous-f
     let hypothetical-dice state-to-dice state
 
     ; Calculate likelihood of observing the actual action
-    let likelihood calculate-bid-likeliness player hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon
+    let likelihood calculate-bid-likeliness player hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon "beliefs about opponent"
     
     let weight likelihood * old-prob
 

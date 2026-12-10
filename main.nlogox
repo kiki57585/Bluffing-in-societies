@@ -38,6 +38,8 @@
   "code/ToM1PredictEVChallenge.nls"
   "code/ToM1GetBestBid.nls"
   "code/ToM1EVBid.nls"
+  "code/UpdateBeliefsOpponent.nls"
+  "code/ToM2GetProbability.nls"
 ]
 
 globals [

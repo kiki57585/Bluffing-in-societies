@@ -1,0 +1,41 @@
+to update-beliefs-opponent [player epsilon previous-quantity current-quantity previous-face current-face]
+  let old-beliefs []
+  
+  set old-beliefs [opponent-beliefs] of player
+  
+  let weighted-beliefs []
+  let beta 0
+
+  ; Calculate nominator of the equation
+  foreach old-beliefs [belief ->
+    let state item 0 belief
+    let old-prob item 1 belief
+    
+    let hypothetical-dice state-to-dice state
+
+    ; Calculate likelihood of observing the actual action
+    let likelihood calculate-bid-likeliness player hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon "opponents beliefs about me"
+    
+    let weight likelihood * old-prob
+
+    set weighted-beliefs lput (list state weight) weighted-beliefs
+    set beta beta + weight
+  ]
+
+  ; Calculate denominator with weights
+  if beta > 0 [
+    let updated-beliefs []
+
+    foreach weighted-beliefs [belief ->
+      let state item 0 belief
+      let weight item 1 belief
+
+      set updated-beliefs lput (list state (weight / beta)) updated-beliefs
+    ]
+
+    ask player [
+      set believes-about-opponent updated-beliefs
+    ]
+  ]
+
+end

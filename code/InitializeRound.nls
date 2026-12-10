@@ -1,7 +1,7 @@
 to initialize-round [agent1 agent2]
   ; if an agent is ToM1, it gets its initial probabilities calculated
   ask (turtle-set agent1 agent2) [
-    if strategy = "first order" [
+    if strategy = "first order" or strategy = "sec order" [
       let possible-states get-possible-states 5 6
       let probabilities-states calculate-probability-states possible-states
       

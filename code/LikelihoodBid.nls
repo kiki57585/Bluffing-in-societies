@@ -1,7 +1,7 @@
-to-report calculate-bid-likeliness [player hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon]
+to-report calculate-bid-likeliness [player hypothetical-dice previous-quantity current-quantity previous-face current-face epsilon strat]
   let predicted-bid 0
   let opponents-beliefs [opponent-beliefs] of player
-  ifelse [strategy] of player = "first order" [
+  ifelse strat = "beliefs about opponent" [
     set predicted-bid ToM0-prediction hypothetical-dice previous-quantity previous-face
   ][
     set predicted-bid ToM1-prediction hypothetical-dice opponents-beliefs previous-quantity previous-face

@@ -8,7 +8,7 @@ to-report first-order [player]
   
   if previous-bid-quantity != 0 [ ;Harmen?
     ; Dont update beliefs, when there is no previous bid.
-    update-believes player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
+    update-believes-about-opponent player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
   ]
   ;Determine valid bids that we can still make
   let valid-bids determine-valid-bids

@@ -9,7 +9,8 @@ to-report second-order [player]
   ]
   if previous-bid-quantity != 0 [
     ;Skip the updating of beliefs when there is no previous bid to use in updating beliefs.
-    update-believes player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
+    update-believes-about-opponent player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
+    update-beliefs-opponent player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
   ]
   ;Determine valid bids that we can still make
   let valid-bids determine-valid-bids
