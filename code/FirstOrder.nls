@@ -2,8 +2,23 @@ to-report first-order [player]
   ; Set up initial probabilities in perudo function
   let epsilon 0.1
   ; If not first bid, update believes.
-  if current-bid-quantity = 0 [       ; ask
-    report (list "raise" 1 1)
+  if current-bid-quantity = 0 [  
+    let best-quantity 0
+    let best-face 0
+    
+    ; For each face, count the amount in the dice.
+    foreach (range 1 7) [current-face ->
+      let amount length filter [
+        die-value -> die-value = current-face
+      ] [dice] of player
+      
+      ; If the amount is higher than quantity, replace
+      if amount > best-quantity or (amount = best-quantity and current-face > best-face) [
+        set best-quantity amount
+        set best-face current-face
+      ]
+    ]
+    report (list "raise" best-quantity best-face)
   ]
   
   if previous-bid-quantity != 0 [ ;Harmen?

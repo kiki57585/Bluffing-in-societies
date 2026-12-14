@@ -2,22 +2,26 @@ to-report second-order [player]
   ; Set up initial probabilities in perudo function
 
   let epsilon 0.1
+  ;Determine valid bids that we can still make
+  let valid-bids determine-valid-bids
+  
   ; If not first bid, update believes.
-  if current-bid-quantity = 0 [       ; ask Harmen
+  if current-bid-quantity = 0 [
     show (word "first raise second order")
-    report (list "raise" 1 1)
+    let EVfirst-bid get-best-EVbid player valid-bids epsilon
+    let first-bid item 0 EVfirst-bid
+    report first-bid
   ]
   if previous-bid-quantity != 0 [
     ;Skip the updating of beliefs when there is no previous bid to use in updating beliefs.
     update-believes-about-opponent player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
     update-beliefs-opponent player epsilon previous-bid-quantity current-bid-quantity previous-bid-face current-bid-face
   ]
-  ;Determine valid bids that we can still make
-  let valid-bids determine-valid-bids
   
   ; Calculate EVchallenge
   let EVchallenge get-EVchallenge player current-bid-quantity current-bid-face
   
+  show (word "start EVbid")
   ;Calculate EVbid, the best next bid and its EV
   let EVbid get-best-EVbid player valid-bids epsilon
   
