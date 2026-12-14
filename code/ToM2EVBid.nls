@@ -5,26 +5,21 @@ to-report ToM2-get-EVbid [player bid-quantity bid-face my-count epsilon]
   foreach [believes-about-opponent] of player [belief ->
     let state item 0 belief
     let probability item 1 belief
+      
+    ; Count opponent dice from state
+    let count-opponent item (bid-face - 1) state
     
-    foreach [opponent-beliefs] of player [opponent-belief ->
-      let opponent-belief-state item 0 opponent-belief
-      let opponent-prob item 1 opponent-belief
-      
-      ; Count opponent dice from state
-      let count-opponent item (bid-face - 1) state
-      
-      let total (my-count + count-opponent)
-      
-      let prob-challenge ToM2-get-prob-challenge [opponent-beliefs] of player bid-quantity bid-face state epsilon
+    let total (my-count + count-opponent)
     
-      ; Calculate EV challenge
-      if total < bid-quantity [
-        set EV EV - (probability * prob-challenge * opponent-prob)
-      ]
-      
-      if total >= bid-quantity [
-        set EV EV + (probability * prob-challenge * opponent-prob)
-      ]
+    let prob-challenge ToM2-get-prob-challenge [opponent-beliefs] of player bid-quantity bid-face state epsilon
+    
+    ; Calculate EV challenge
+    if total < bid-quantity [
+      set EV EV - (probability * prob-challenge)
+    ]
+    
+    if total >= bid-quantity [
+      set EV EV + (probability * prob-challenge)
     ]
   ]
   report EV
