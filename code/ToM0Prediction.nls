@@ -1,5 +1,14 @@
 to-report ToM0-prediction [hypothetical-dice previous-quantity previous-face]
   ; Determines probability next bit and bluff.
+  
+  if cache = 0 [
+    set cache table:make
+  ]
+  
+  let key (list (sort hypothetical-dice) previous-quantity previous-face)
+  if table:has-key? cache key [
+    report table:get cache key
+  ]
  
   let valid-bids determine-valid-bids-ToM1 previous-quantity previous-face
   
@@ -24,10 +33,15 @@ to-report ToM0-prediction [hypothetical-dice previous-quantity previous-face]
     ]
   ]
   
+  let result []
+  
   ; Determine if it raises or calls bluff
   ifelse probability-bluff-wins >= best-probability [
-    report (list "Blufffff")
+    set result (list "Blufffff")
   ][
-    report (list "raise" (item 0 best-bid) (item 1 best-bid))
+    set result (list "raise" (item 0 best-bid) (item 1 best-bid))
   ]
+  
+  table:put cache key result
+  report result
 end

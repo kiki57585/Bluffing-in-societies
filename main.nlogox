@@ -42,6 +42,8 @@
   "code/ToM2GetProbability.nls"
 ]
 
+extensions [table]
+
 globals [
   number-of-agents
   simulation-length
@@ -50,6 +52,7 @@ globals [
   wins-ToM1
   wins-ToM0-against-ToM1
   wins-ToM1-against-ToM0
+  cache
 ]
 
 breed [matches match]

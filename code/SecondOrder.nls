@@ -10,7 +10,7 @@ to-report second-order [player]
     show (word "first raise second order")
     let EVfirst-bid get-best-EVbid player valid-bids epsilon
     let first-bid item 0 EVfirst-bid
-    report first-bid
+    report (list "raise" (item 0 first-bid) (item 1 first-bid))
   ]
   if previous-bid-quantity != 0 [
     ;Skip the updating of beliefs when there is no previous bid to use in updating beliefs.
