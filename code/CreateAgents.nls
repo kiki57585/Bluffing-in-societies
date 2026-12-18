@@ -12,18 +12,18 @@ to create-agents
     set strategy "basic"
   ]
   
-  ; create-turtles number-of-agents [
-  ;   set shape "default"
-  ;   set color red
-  ;   set size 1
-  ;   setxy random-xcor random-ycor
+  create-turtles number-of-agents [
+    set shape "default"
+    set color red
+    set size 1
+    setxy random-xcor random-ycor
     
-  ;   set playing? false
-  ;   set score 0
-  ;   set wins 0
-  ;   set opponent nobody
-  ;   set strategy "first order"
-  ; ]
+    set playing? false
+    set score 0
+    set wins 0
+    set opponent nobody
+    set strategy "first order"
+  ]
   
   create-turtles number-of-agents [
     set shape "default"

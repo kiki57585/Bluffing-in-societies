@@ -50,8 +50,13 @@ globals [
   interaction-distance
   wins-ToM0
   wins-ToM1
+  wins-ToM2
   wins-ToM0-against-ToM1
+  wins-ToM0-against-ToM2
   wins-ToM1-against-ToM0
+  wins-ToM1-against-ToM2
+  wins-ToM2-against-ToM0
+  wins-ToM2-against-ToM1
   cache
 ]
 
@@ -89,9 +94,14 @@ to setup
 
   set wins-ToM0 0
   set wins-ToM1 0
+  set wins-ToM2 0
   set wins-ToM0-against-ToM1 0
+  set wins-ToM0-against-ToM2 0
   set wins-ToM1-against-ToM0 0
-  set number-of-agents 1
+  set wins-ToM1-against-ToM2 0
+  set wins-ToM2-against-ToM0 0
+  set wins-ToM2-against-ToM1 0
+  set number-of-agents 5
   set simulation-length 1000
   set interaction-distance 1
   

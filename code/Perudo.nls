@@ -22,9 +22,6 @@ to perudo [agent1 agent2]
       set current-bid-quantity item 1 action
       set current-bid-face item 2 action
       
-      show (word "Previous bid: " previous-bid-quantity " " previous-bid-face)
-      show (word "Current bid: " current-bid-quantity " " current-bid-face)
-      
       switch-player agent1 agent2
     ]
   ]

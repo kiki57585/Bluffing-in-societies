@@ -7,7 +7,6 @@ to-report second-order [player]
   
   ; If not first bid, update believes.
   if current-bid-quantity = 0 [
-    show (word "first raise second order")
     let EVfirst-bid get-best-EVbid player valid-bids epsilon
     let first-bid item 0 EVfirst-bid
     report (list "raise" (item 0 first-bid) (item 1 first-bid))
@@ -21,7 +20,6 @@ to-report second-order [player]
   ; Calculate EVchallenge
   let EVchallenge get-EVchallenge player current-bid-quantity current-bid-face
   
-  show (word "start EVbid")
   ;Calculate EVbid, the best next bid and its EV
   let EVbid get-best-EVbid player valid-bids epsilon
   
